@@ -11,74 +11,127 @@
 <link rel="icon" href="img/icon.png">
 <style>
 :root{--cream:#F4F0E4;--cream2:#E9E4D2;--ink:#15140F;--ink2:#2B2A23;--lime:#D7F23B;--purple:#6C5CE6;--orange:#F4805C}
-*{box-sizing:border-box}
-body{margin:0;font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--ink)}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--ink)}
+img{display:block;max-width:100%;height:auto}
 a{color:inherit}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
-.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.25rem;letter-spacing:.02em;text-decoration:none}
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 24px}
+section{padding:72px 0}
+
+/* header */
+header{padding:20px 0}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;font-size:1.25rem;letter-spacing:.04em;text-decoration:none}
 .brand img{width:40px;height:40px;border-radius:10px}
 .lang{display:flex;gap:6px}
 .lang button{font:inherit;font-weight:700;font-size:.85rem;border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:4px 14px;cursor:pointer}
 .lang button[aria-pressed=true]{background:var(--ink);color:var(--cream)}
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;padding:28px 0 56px}
-h1{font-size:clamp(2.6rem,7vw,4.6rem);line-height:.98;margin:0 0 16px;font-weight:900;text-transform:uppercase;letter-spacing:-.01em}
-h1 mark{background:var(--lime);padding:0 .12em;border-radius:.12em}
-.lead{font-size:1.2rem;max-width:30em;margin:0 0 24px}
-.stores{display:flex;flex-wrap:wrap;gap:12px}
-.store{display:inline-flex;flex-direction:column;justify-content:center;min-width:190px;padding:10px 20px;border-radius:14px;background:var(--ink);color:var(--cream);text-decoration:none;border:2px solid var(--ink)}
-.store small{font-size:.72rem;opacity:.8;text-transform:uppercase;letter-spacing:.06em}
+
+/* hero */
+.hero{padding:32px 0 88px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:center}
+h1{margin:0 0 24px;font-size:clamp(2.5rem,6.4vw,4.5rem);line-height:1.08;font-weight:900;text-transform:uppercase;letter-spacing:-.01em}
+h1 .hl{display:block}
+h1 mark{background:var(--lime);color:var(--ink);padding:.02em .16em;border-radius:.14em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.lead{font-size:1.2rem;max-width:30em;margin:0 0 32px}
+.stores{display:flex;flex-wrap:wrap;gap:14px}
+.store{display:inline-flex;flex-direction:column;justify-content:center;min-width:200px;padding:12px 22px;border-radius:16px;background:var(--ink);color:var(--cream);text-decoration:none;border:2px solid var(--ink);line-height:1.25}
+.store small{font-size:.72rem;opacity:.8;text-transform:uppercase;letter-spacing:.08em}
 .store strong{font-size:1.15rem}
-.store.soon{background:transparent;color:var(--ink);border-style:dashed;cursor:default}
-.shots{display:flex;justify-content:center;gap:14px;max-height:560px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
-.shots img{width:44%;border-radius:22px;border:3px solid var(--ink);background:var(--cream2);display:block}
-.shots img:nth-child(2){margin-top:36px}
-.band{background:var(--ink);color:var(--cream);padding:56px 0}
-.band h2{font-size:2rem;text-transform:uppercase;margin:0 0 28px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.card{background:var(--ink2);border-radius:18px;padding:20px}
-.card:nth-child(3n+1){border-top:6px solid var(--lime)}
-.card:nth-child(3n+2){border-top:6px solid var(--orange)}
-.card:nth-child(3n+3){border-top:6px solid var(--purple)}
-.card h3{margin:0 0 6px;font-size:1.05rem;text-transform:uppercase;letter-spacing:.03em}
-.card p{margin:0;opacity:.88;font-size:.97rem}
-.more{padding:48px 0;text-align:center}
-.more p{max-width:34em;margin:0 auto 20px}
+.store.soon{background:transparent;color:var(--ink);border-style:dashed}
+
+/* phone frames: the screenshot keeps its own proportions; status and
+   navigation bars are cropped by the frame, never by squeezing the image */
+.phone{width:100%;margin:0;border:3px solid var(--ink);border-radius:30px;background:var(--cream);overflow:hidden;aspect-ratio:1080/2150;box-shadow:10px 10px 0 var(--ink)}
+.phone img{width:100%;height:auto;margin-top:-10.2%}
+.hero .phone{max-width:300px;justify-self:center}
+
+/* screens */
+.screens{background:var(--cream2)}
+.screens h2,.band h2,.cta h2{margin:0 0 12px;font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.1;text-transform:uppercase}
+.sub{margin:0 0 48px;max-width:34em}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;align-items:start}
+.trio figure{margin:0}
+.trio .phone{max-width:280px;margin:0 auto 20px}
+.trio figcaption{text-align:center;font-weight:700}
+
+/* features */
+.band{background:var(--ink);color:var(--cream)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:36px}
+.card{background:var(--ink2);border-radius:20px;padding:24px;border-top:6px solid var(--lime)}
+.card:nth-child(3n+2){border-top-color:var(--orange)}
+.card:nth-child(3n+3){border-top-color:var(--purple)}
+.card h3{margin:0 0 8px;font-size:1.05rem;text-transform:uppercase;letter-spacing:.04em}
+.card p{margin:0;opacity:.9;font-size:.98rem}
+
+/* cta */
+.cta{text-align:center}
+.cta p{max-width:34em;margin:0 auto 28px}
+.cta .stores{justify-content:center}
+
 footer{padding:28px 0 44px;font-size:.92rem;border-top:2px solid var(--cream2)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between}
-footer nav{display:flex;flex-wrap:wrap;gap:8px 18px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+footer nav{display:flex;flex-wrap:wrap;gap:10px 20px}
+
 [lang=pt] .en,[lang=en] .pt{display:none}
-@media(max-width:760px){.hero{grid-template-columns:1fr}.shots{max-height:380px}.shots img:nth-child(2){margin-top:20px}}
+
+@media(max-width:860px){
+  section{padding:56px 0}
+  .hero .wrap{grid-template-columns:minmax(0,1fr);gap:48px}
+  .hero .phone{max-width:260px}
+  .trio{grid-template-columns:minmax(0,1fr);gap:48px}
+}
+@media(max-width:420px){
+  .wrap{padding:0 18px}
+  .store{width:100%}
+  h1{font-size:2.3rem}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
+<header>
+  <div class="wrap">
     <a class="brand" href="./"><img src="img/icon.png" alt="" width="40" height="40">SIDEQUEST</a>
     <div class="lang" role="group" aria-label="Language">
       <button type="button" data-set="en" aria-pressed="true">EN</button>
       <button type="button" data-set="pt" aria-pressed="false">PT</button>
     </div>
-  </header>
+  </div>
+</header>
 
-  <section class="hero">
+<main>
+<section class="hero">
+  <div class="wrap">
     <div>
-      <h1><span class="en">Less scroll. <mark>More roll.</mark></span><span class="pt">Menos scroll. <mark>Mais dados.</mark></span></h1>
+      <h1>
+        <span class="en"><span class="hl">Less scroll.</span><span class="hl"><mark>More roll.</mark></span></span>
+        <span class="pt"><span class="hl">Menos scroll.</span><span class="hl"><mark>Mais dados.</mark></span></span>
+      </h1>
       <p class="lead">
         <span class="en">Sidequest is the companion app for people who play board games. Keep your shelf, log your matches, run your club and learn new games.</span>
         <span class="pt">O Sidequest é o app para quem joga jogos de tabuleiro. Organize sua estante, registre partidas, cuide do seu clube e aprenda jogos novos.</span>
       </p>
       <div class="stores">
-        <a class="store" href="https://play.google.com/store/apps/details?id=com.sidequest.sidequest"><small><span class="en">Get it on</span><span class="pt">Disponível no</span></small><strong>Google Play</strong></a>
-        <span class="store soon" aria-disabled="true"><small><span class="en">Coming soon</span><span class="pt">Em breve</span></small><strong>App Store</strong></span>
+        <span class="store soon"><small><span class="en">Coming soon</span><span class="pt">Em breve</span></small><strong>Google Play</strong></span>
+        <span class="store soon"><small><span class="en">Coming soon</span><span class="pt">Em breve</span></small><strong>App Store</strong></span>
       </div>
     </div>
-    <div class="shots">
-      <img src="img/01-shelf.png" alt="The Sidequest game shelf" width="1080" height="2400" loading="eager">
-      <img src="img/04-game-page.png" alt="A game page in Sidequest" width="1080" height="2400" loading="lazy">
+    <figure class="phone"><img src="img/01-shelf.png" width="1080" height="2400" alt="The Sidequest game shelf"></figure>
+  </div>
+</section>
+
+<section class="screens">
+  <div class="wrap">
+    <h2><span class="en">See it in action</span><span class="pt">Veja em ação</span></h2>
+    <p class="sub"><span class="en">Your games, their rules and your matches, in one place.</span><span class="pt">Seus jogos, as regras deles e as suas partidas, em um só lugar.</span></p>
+    <div class="trio">
+      <figure><div class="phone"><img src="img/01-shelf.png" width="1080" height="2400" alt="" loading="lazy"></div><figcaption><span class="en">Your shelf</span><span class="pt">Sua estante</span></figcaption></figure>
+      <figure><div class="phone"><img src="img/04-game-page.png" width="1080" height="2400" alt="" loading="lazy"></div><figcaption><span class="en">Every game, with a guide</span><span class="pt">Cada jogo, com guia</span></figcaption></figure>
+      <figure><div class="phone"><img src="img/05-add-from-catalog.png" width="1080" height="2400" alt="" loading="lazy"></div><figcaption><span class="en">A big catalog to add from</span><span class="pt">Um catálogo grande para adicionar</span></figcaption></figure>
     </div>
-  </section>
-</div>
+  </div>
+</section>
 
 <section class="band">
   <div class="wrap">
@@ -94,16 +147,13 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 18px}
   </div>
 </section>
 
-<section class="more wrap">
-  <h2><span class="en">Free to use</span><span class="pt">Grátis para usar</span></h2>
-  <p>
-    <span class="en">Sidequest is free, with ads. Sidequest+ removes the ads and lifts the club limit.</span>
-    <span class="pt">O Sidequest é grátis, com anúncios. O Sidequest+ tira os anúncios e libera o limite de clubes.</span>
-  </p>
-  <div class="stores" style="justify-content:center">
-    <a class="store" href="https://play.google.com/store/apps/details?id=com.sidequest.sidequest"><small><span class="en">Get it on</span><span class="pt">Disponível no</span></small><strong>Google Play</strong></a>
+<section class="cta">
+  <div class="wrap">
+    <h2><span class="en">Free to use</span><span class="pt">Grátis para usar</span></h2>
+    <p><span class="en">Sidequest is free, with ads. Sidequest+ removes the ads and lifts the club limit.</span><span class="pt">O Sidequest é grátis, com anúncios. O Sidequest+ tira os anúncios e libera o limite de clubes.</span></p>
   </div>
 </section>
+</main>
 
 <footer>
   <div class="wrap">
