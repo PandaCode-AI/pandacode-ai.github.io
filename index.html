@@ -1,15 +1,133 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sidequest</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sidequest: your board game shelf</title>
+<meta name="description" content="Sidequest is the companion app for board gamers: your shelf, your matches, your clubs and how-to-play guides.">
+<meta property="og:title" content="Sidequest: your board game shelf">
+<meta property="og:description" content="Track your games, log matches and run clubs with friends.">
+<meta property="og:image" content="img/icon.png">
+<link rel="icon" href="img/icon.png">
 <style>
-body{font:16px/1.6 system-ui,sans-serif;background:#F4F0E4;color:#15140F;margin:0}
-main{max-width:720px;margin:0 auto;padding:32px 20px 64px}
-h1{font-size:2rem;line-height:1.15}a{color:#15140F}
-</style></head><body><main>
-<h1>Sidequest</h1>
-<p>Sidequest is a companion app for board gamers, made by Panda Code Ltda.</p>
-<ul>
-<li><a href="privacy.html">Privacy policy</a></li>
-<li><a href="delete-account.html">Delete your account</a></li>
-</ul>
-</main></body></html>
+:root{--cream:#F4F0E4;--cream2:#E9E4D2;--ink:#15140F;--ink2:#2B2A23;--lime:#D7F23B;--purple:#6C5CE6;--orange:#F4805C}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--ink)}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.25rem;letter-spacing:.02em;text-decoration:none}
+.brand img{width:40px;height:40px;border-radius:10px}
+.lang{display:flex;gap:6px}
+.lang button{font:inherit;font-weight:700;font-size:.85rem;border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:4px 14px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--cream)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;padding:28px 0 56px}
+h1{font-size:clamp(2.6rem,7vw,4.6rem);line-height:.98;margin:0 0 16px;font-weight:900;text-transform:uppercase;letter-spacing:-.01em}
+h1 mark{background:var(--lime);padding:0 .12em;border-radius:.12em}
+.lead{font-size:1.2rem;max-width:30em;margin:0 0 24px}
+.stores{display:flex;flex-wrap:wrap;gap:12px}
+.store{display:inline-flex;flex-direction:column;justify-content:center;min-width:190px;padding:10px 20px;border-radius:14px;background:var(--ink);color:var(--cream);text-decoration:none;border:2px solid var(--ink)}
+.store small{font-size:.72rem;opacity:.8;text-transform:uppercase;letter-spacing:.06em}
+.store strong{font-size:1.15rem}
+.store.soon{background:transparent;color:var(--ink);border-style:dashed;cursor:default}
+.shots{display:flex;justify-content:center;gap:14px;max-height:560px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
+.shots img{width:44%;border-radius:22px;border:3px solid var(--ink);background:var(--cream2);display:block}
+.shots img:nth-child(2){margin-top:36px}
+.band{background:var(--ink);color:var(--cream);padding:56px 0}
+.band h2{font-size:2rem;text-transform:uppercase;margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:var(--ink2);border-radius:18px;padding:20px}
+.card:nth-child(3n+1){border-top:6px solid var(--lime)}
+.card:nth-child(3n+2){border-top:6px solid var(--orange)}
+.card:nth-child(3n+3){border-top:6px solid var(--purple)}
+.card h3{margin:0 0 6px;font-size:1.05rem;text-transform:uppercase;letter-spacing:.03em}
+.card p{margin:0;opacity:.88;font-size:.97rem}
+.more{padding:48px 0;text-align:center}
+.more p{max-width:34em;margin:0 auto 20px}
+footer{padding:28px 0 44px;font-size:.92rem;border-top:2px solid var(--cream2)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 18px}
+[lang=pt] .en,[lang=en] .pt{display:none}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.shots{max-height:380px}.shots img:nth-child(2){margin-top:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="./"><img src="img/icon.png" alt="" width="40" height="40">SIDEQUEST</a>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-set="en" aria-pressed="true">EN</button>
+      <button type="button" data-set="pt" aria-pressed="false">PT</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1><span class="en">Less scroll. <mark>More roll.</mark></span><span class="pt">Menos scroll. <mark>Mais dados.</mark></span></h1>
+      <p class="lead">
+        <span class="en">Sidequest is the companion app for people who play board games. Keep your shelf, log your matches, run your club and learn new games.</span>
+        <span class="pt">O Sidequest é o app para quem joga jogos de tabuleiro. Organize sua estante, registre partidas, cuide do seu clube e aprenda jogos novos.</span>
+      </p>
+      <div class="stores">
+        <a class="store" href="https://play.google.com/store/apps/details?id=com.sidequest.sidequest"><small><span class="en">Get it on</span><span class="pt">Disponível no</span></small><strong>Google Play</strong></a>
+        <span class="store soon" aria-disabled="true"><small><span class="en">Coming soon</span><span class="pt">Em breve</span></small><strong>App Store</strong></span>
+      </div>
+    </div>
+    <div class="shots">
+      <img src="img/01-shelf.png" alt="The Sidequest game shelf" width="1080" height="2400" loading="eager">
+      <img src="img/04-game-page.png" alt="A game page in Sidequest" width="1080" height="2400" loading="lazy">
+    </div>
+  </section>
+</div>
+
+<section class="band">
+  <div class="wrap">
+    <h2><span class="en">What you get</span><span class="pt">O que você leva</span></h2>
+    <div class="grid">
+      <div class="card"><h3><span class="en">Your shelf</span><span class="pt">Sua estante</span></h3><p><span class="en">Every game you own in one grid, plus a wishlist for the next ones.</span><span class="pt">Todos os seus jogos em uma grade, mais uma lista de desejos para os próximos.</span></p></div>
+      <div class="card"><h3><span class="en">A big catalog</span><span class="pt">Um catálogo grande</span></h3><p><span class="en">Hundreds of games and expansions, with search and filters for players and play time. Add your own too.</span><span class="pt">Centenas de jogos e expansões, com busca e filtros por jogadores e duração. Você também pode adicionar os seus.</span></p></div>
+      <div class="card"><h3><span class="en">Log matches</span><span class="pt">Registre partidas</span></h3><p><span class="en">Record who played, who won and the scores, and see how the table did.</span><span class="pt">Anote quem jogou, quem ganhou e os pontos, e veja como foi a mesa.</span></p></div>
+      <div class="card"><h3><span class="en">Clubs and friends</span><span class="pt">Clubes e amigos</span></h3><p><span class="en">Add friends by username and start a club for your game group.</span><span class="pt">Adicione amigos pelo nome de usuário e crie um clube para o seu grupo.</span></p></div>
+      <div class="card"><h3><span class="en">Learn to play</span><span class="pt">Aprenda a jogar</span></h3><p><span class="en">Step-by-step how-to-play guides for games that have one.</span><span class="pt">Guias passo a passo para os jogos que têm um.</span></p></div>
+      <div class="card"><h3><span class="en">Sleeve sizes</span><span class="pt">Tamanhos de sleeves</span></h3><p><span class="en">See how many card sleeves a game needs, and in which size.</span><span class="pt">Veja quantos sleeves cada jogo pede, e de que tamanho.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="more wrap">
+  <h2><span class="en">Free to use</span><span class="pt">Grátis para usar</span></h2>
+  <p>
+    <span class="en">Sidequest is free, with ads. Sidequest+ removes the ads and lifts the club limit.</span>
+    <span class="pt">O Sidequest é grátis, com anúncios. O Sidequest+ tira os anúncios e libera o limite de clubes.</span>
+  </p>
+  <div class="stores" style="justify-content:center">
+    <a class="store" href="https://play.google.com/store/apps/details?id=com.sidequest.sidequest"><small><span class="en">Get it on</span><span class="pt">Disponível no</span></small><strong>Google Play</strong></a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© Panda Code Ltda, São Paulo, Brasil</span>
+    <nav>
+      <a href="privacy.html"><span class="en">Privacy policy</span><span class="pt">Política de privacidade</span></a>
+      <a href="delete-account.html"><span class="en">Delete your account</span><span class="pt">Excluir sua conta</span></a>
+      <a href="mailto:comercialpandacode@gmail.com"><span class="en">Contact</span><span class="pt">Contato</span></a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  function set(l){
+    root.lang=l;
+    document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.set===l)});
+    try{localStorage.setItem('lang',l)}catch(e){}
+  }
+  var saved;try{saved=localStorage.getItem('lang')}catch(e){}
+  set(saved||((navigator.language||'en').toLowerCase().indexOf('pt')===0?'pt':'en'));
+  document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.set)})});
+})();
+</script>
+</body>
+</html>
