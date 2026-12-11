@@ -99,7 +99,9 @@ export function start(client, root, supabaseUrl) {
 
   // -------------------------------------------------------------- main page
   function render() {
-    if (!S.games.length && !S.editing) { /* still show the shell */ }
+    const pageY = window.scrollY;
+    const listY = document.getElementById('list')?.scrollTop ?? 0;
+    const asideY = document.getElementById('editor')?.scrollTop ?? 0;
     const counts = health(S.games);
     const shown = filterGames(S.games, S.query, S.filter);
     const search = h('input', {
@@ -123,6 +125,10 @@ export function start(client, root, supabaseUrl) {
       search,
       h('div', { class: 'cols' }, list, h('aside', { id: 'editor' }, S.editing ? editor() : h('p', { class: 'muted' }, 'Pick a game to edit it.')))].filter(Boolean));
     renderList(shown);
+    // Rebuilding the page must not send the person back to the top.
+    document.getElementById('list').scrollTop = listY;
+    document.getElementById('editor').scrollTop = asideY;
+    window.scrollTo(0, pageY);
   }
 
   function renderList(preset) {
@@ -145,8 +151,18 @@ export function start(client, root, supabaseUrl) {
     S.notice = null;
     if (id) S.editing = { game: structuredClone(byId(id)), isNew: false };
     else S.editing = { isNew: true, game: { id: crypto.randomUUID(), name: '', tagline: '', headline: '', description: '', min_players: 1, max_players: 4, min_minutes: 30, max_minutes: 60, min_age: 10, theme_color: THEME_COLORS[0], sleeves: null, sleeves_verified: false } };
-    render();
-    document.getElementById('editor')?.scrollIntoView({ block: 'start' });
+    // Only the editor and the highlighted row change: the list and the page
+    // stay where they are.
+    document.querySelector('.notice')?.remove();
+    const pane = document.getElementById('editor');
+    pane.replaceChildren(editor());
+    pane.scrollTop = 0;
+    const list = document.getElementById('list');
+    const listY = list.scrollTop;
+    renderList();
+    list.scrollTop = listY;
+    // Stacked on a narrow screen, the editor is below the list: bring it up.
+    if (window.matchMedia('(max-width: 800px)').matches) pane.scrollIntoView({ block: 'start' });
   }
 
   // ----------------------------------------------------------------- editor

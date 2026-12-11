@@ -21,7 +21,8 @@ label { display:block; margin:8px 0; font-weight:600; font-size:13px; } label in
 .row { display:flex; align-items:center; gap:10px; width:100%; border:0; border-bottom:1px solid var(--line); border-radius:0; text-align:left; background:transparent; padding:6px 10px; }
 .row.on { background:var(--lime); } .row img, .thumb { width:40px; height:40px; object-fit:cover; border-radius:6px; background:#e7e2d3; flex:none; }
 .row .name { flex:1; } .row small { color:#6b675c; } .flags i { font-size:11px; font-style:normal; background:#f1d9d6; color:var(--bad); border-radius:6px; padding:1px 6px; margin-left:4px; }
-aside { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; }
+aside { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; position:sticky; top:8px; max-height:calc(100vh - 16px); overflow:auto; }
+@media (max-width:800px) { aside { position:static; max-height:none; overflow:visible; } }
 fieldset { border:1px solid var(--line); border-radius:10px; margin:0 0 14px; padding:8px 12px 12px; } legend { font-weight:700; padding:0 6px; }
 fieldset.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:0 12px; }
 .sleeves .srow { display:grid; grid-template-columns:1.2fr 1fr 1fr .7fr auto; gap:6px; margin-bottom:6px; }
