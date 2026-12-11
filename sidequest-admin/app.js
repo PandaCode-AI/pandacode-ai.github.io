@@ -188,7 +188,6 @@ export function start(client, root, supabaseUrl) {
     drawSleeves();
 
     const form = h('form', { onsubmit: (ev) => { ev.preventDefault(); save(); } },
-      h('h2', {}, isNew ? 'New game' : game.name),
       h('fieldset', {}, h('legend', {}, 'English'),
         field('name', 'Name', { wide: true }), field('tagline', 'Tagline', { wide: true }),
         field('headline', 'Headline', { wide: true }), field('description', 'Description', { area: true, wide: true })),
@@ -235,7 +234,8 @@ export function start(client, root, supabaseUrl) {
       say(`Saved ${res.data.name}.`);
     }
 
-    return h('div', {}, form, isNew ? h('p', { class: 'muted' }, 'Save the game first, then add its cover.') : coverPanel(game));
+    return h('div', {}, h('h2', {}, isNew ? 'New game' : game.name),
+      isNew ? h('p', { class: 'muted' }, 'Save the game first, then add its cover.') : coverPanel(game), form);
   }
 
   async function remove(game) {
